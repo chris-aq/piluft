@@ -244,6 +244,15 @@ class SDS011(object):
                 data = self._process_frame(byte + d)
                 return data
 
+    def open_serial(self) :
+        self.ser.open()
+        self.ser.flush()
+
+    def close_serial(self) :
+        self.ser.reset_input_buffer()
+        self.ser.reset_output_buffer()
+        self.ser.close()
+
     def reset_serial(self) :
         self.ser.reset_input_buffer()
         self.ser.reset_output_buffer()
@@ -301,6 +310,7 @@ if __name__ == "__main__":
 
         # Set the SDS011 to sleep
         sds011.sleep()
+        sds011.close_serial()
         syslog.syslog(syslog.LOG_DEBUG, "SDS011 sensor set to sleep")
 
         # Log the values and send to Luftdaten
@@ -324,4 +334,5 @@ if __name__ == "__main__":
         print ("Going to sleep for", sleep_period, "s")
         time.sleep(sleep_period)
         print ("Waking up")
+        sds011.open_serial()
 
