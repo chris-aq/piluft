@@ -15,7 +15,7 @@ This guide assumes basic knowledge of electronics, the Unix environment, and som
 
 #### RPi control box
 A Raspberry Pi Zero, 1, 2, 3B or 4, with one available USB port. Power supply. 8GB or larger SD Card.
-The software has been tested on Raspbian Bookworm.
+The software has been tested on Raspbian Bookworm and Trixie.
 
 A wifi or wired ethernet connection to the internet is required to log the data to the Sensor.Community server.
 
@@ -29,7 +29,7 @@ This is connected to the USB (or micro-USB for Pi Zero) port of the Raspberry Pi
 The following additional modules are required to run the software.
 These can be installed with the command:
 ```
-sudo apt install python-requests python-serial python-numpy python-setuptools python-pip git libusb-dev rng-tools
+sudo apt install python3-requests python3-serial python3-numpy python3-setuptools python3-pip git libusb-dev rng-tools
 ```
 
 #### Serial Port
